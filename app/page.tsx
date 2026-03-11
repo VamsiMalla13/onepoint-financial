@@ -337,7 +337,7 @@ export default function OnePointFinancialProApp() {
     return acc;
   }, {});
 
-  const flatResults = Object.values(groupedResults).flat();
+  const flatResults = Object.values(groupedResults).flat() as any[];
 
   const scrollToService = (slug: string) => {
     const el = document.getElementById(slug);
@@ -358,7 +358,7 @@ export default function OnePointFinancialProApp() {
   setSearch("");
 };
 
-  const searchRef = useRef(null);
+  const searchRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
 
