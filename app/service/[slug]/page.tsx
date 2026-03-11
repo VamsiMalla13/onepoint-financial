@@ -27,6 +27,7 @@ export default function ServicePage() {
 
   const [name,setName] = useState("");
   const [phone,setPhone] = useState("");
+  const [showSuccess,setShowSuccess] = useState(false);
 
   if(!service){
     return <div className="p-10">Service Not Found</div>;
@@ -62,15 +63,32 @@ export default function ServicePage() {
 
   const submitToWhatsApp = () => {
 
+    if(!name || phone.length !== 10){
+      alert("Please enter valid details");
+      return;
+    }
+  
     captureLead(phone);
-
+  
+    // ⭐ SHOW SUCCESS POPUP
+    setShowSuccess(true);
+  
     const message =
       `Hello, I want ${service.title}. Name: ${name}, Phone: ${phone}`;
-
-    window.open(
-      `https://wa.me/917893450503?text=${encodeURIComponent(message)}`
-    );
-
+  
+    // ⭐ OPEN WHATSAPP AFTER POPUP
+    setTimeout(() => {
+      window.open(
+        `https://wa.me/917893450503?text=${encodeURIComponent(message)}`,
+        "_blank"
+      );
+    }, 10000);
+  
+    // ⭐ REDIRECT HOME
+    setTimeout(() => {
+      router.push("/");
+    }, 10500);
+  
   };
 
   return (
@@ -231,6 +249,27 @@ export default function ServicePage() {
         </button>
 
       </div>
+      {showSuccess && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl p-6 w-80 text-center shadow-xl">
+
+            <div className="text-green-600 text-4xl mb-3">✓</div>
+
+            <h3 className="text-lg font-semibold mb-2">
+              Thank You!
+            </h3>
+
+            <p className="text-sm text-gray-600">
+              Your details have been submitted successfully.
+            </p>
+
+            <p className="text-xs text-gray-500 mt-2">
+              Opening WhatsApp... 
+            </p>
+
+          </div>
+        </div>
+      )}
 
     </div>
 
